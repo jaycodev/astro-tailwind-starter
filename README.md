@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://astrotailwind-starter.vercel.app">
+  <a href="">
     <img src="./docs/assets/readme.jpg" alt="Preview">
   </a>
   <p></p>
