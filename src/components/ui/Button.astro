@@ -1,10 +1,10 @@
 ---
 import { cn } from '@/lib/utils'
 
-interface Props {
+type Props = {
   variant?: 'primary' | 'secondary'
   class?: string
-  [key: string]: any
+  [key: string]: unknown
 }
 
 const { variant = 'primary', class: className = '', ...rest } = Astro.props as Props
@@ -17,7 +17,7 @@ const variants =
 
 <button
   class={cn(
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none cursor-pointer h-9 px-4 has-[>svg]:px-3 py-2',
+    'inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap transition-all outline-none has-[>svg]:px-3',
     variants,
     className
   )}

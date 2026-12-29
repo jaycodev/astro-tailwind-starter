@@ -27,7 +27,7 @@
     @apply border-border;
   }
   html {
-    @apply font-onest scroll-smooth;
+    @apply scroll-smooth font-onest;
   }
   body {
     @apply text-foreground;
