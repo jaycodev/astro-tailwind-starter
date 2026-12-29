@@ -1,0 +1,13 @@
+{
+  "semi": false,
+  "printWidth": 100,
+  "trailingComma": "es5",
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./src/globals.css",
+    "functions": ["cn", "cva"]
+  },
+  "overrides": [{ "files": ["*.jsonc"], "options": { "trailingComma": "none" } }],
+  "ignorePatterns": ["public/", "*.md"]
+}

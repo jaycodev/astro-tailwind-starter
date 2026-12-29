@@ -1,0 +1,3 @@
+# pnpm lo fija packageManager en package.json
+[tools]
+node = "24"

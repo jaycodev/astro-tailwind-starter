@@ -1,90 +1,59 @@
-import { defineConfig } from 'eslint/config'
-import js from '@eslint/js'
-import simpleImportSort from 'eslint-plugin-simple-import-sort'
-import prettierPlugin from 'eslint-plugin-prettier'
+import eslint from '@eslint/js'
+import astro from 'eslint-plugin-astro'
+import perfectionist from 'eslint-plugin-perfectionist'
+import unusedImports from 'eslint-plugin-unused-imports'
+import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
+import tseslint from 'typescript-eslint'
 
-export default defineConfig([
-  js.configs.recommended,
-
+export default defineConfig(
+  globalIgnores(['.astro/', '.vercel/', 'dist/', 'public/']),
+  eslint.configs.recommended,
+  tseslint.configs.recommended,
+  tseslint.configs.stylistic,
+  astro.configs.recommended,
   {
-    files: ['**/*.astro'],
-    languageOptions: {
-      parser: (await import('astro-eslint-parser')).default,
-      parserOptions: {
-        parser: (await import('@typescript-eslint/parser')).default,
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-        extraFileExtensions: ['.astro'],
-      },
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-    },
-    plugins: {
-      astro: (await import('eslint-plugin-astro')).default,
-      'simple-import-sort': simpleImportSort,
-      prettier: prettierPlugin,
-    },
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+    plugins: { perfectionist, 'unused-imports': unusedImports },
     rules: {
-      'simple-import-sort/imports': [
-        'warn',
+      // Lo reemplaza unused-imports, que además los borra con --fix
+      '@typescript-eslint/no-unused-vars': 'off',
+      'no-unused-vars': 'off',
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      '@typescript-eslint/no-explicit-any': 'error',
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+      'unused-imports/no-unused-imports': 'error',
+      'unused-imports/no-unused-vars': [
+        'error',
+        { args: 'after-used', argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+      'perfectionist/sort-imports': [
+        'error',
         {
           groups: [
-            ['^astro$', '^astro/'],
-            ['^@?\\w'],
-            ['^@/'],
-            ['^\\.\\.(?!/?$)', '^\\./'],
-            ['\\.css$', '\\.scss$', '\\.less$'],
+            'type-import',
+            'value-builtin',
+            'value-external',
+            'type-internal',
+            'value-internal',
+            ['type-parent', 'type-sibling', 'type-index'],
+            ['value-parent', 'value-sibling', 'value-index'],
+            'ts-equals-import',
+            'unknown',
           ],
+          internalPattern: ['^@/'],
+          newlinesBetween: 0,
         },
       ],
-      'simple-import-sort/exports': 'warn',
-      'prettier/prettier': 'error',
     },
   },
-
   {
-    files: ['src/**/*.{js,ts}'],
-    languageOptions: {
-      parser: (await import('@typescript-eslint/parser')).default,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-        project: './tsconfig.json',
-      },
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-    },
-    plugins: {
-      '@typescript-eslint': (await import('@typescript-eslint/eslint-plugin')).default,
-      'simple-import-sort': simpleImportSort,
-      prettier: prettierPlugin,
-    },
+    // Ampliar tipos globales exige interface y referencias
+    files: ['**/*.d.ts'],
     rules: {
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-      '@typescript-eslint/no-explicit-any': 'warn',
-      'simple-import-sort/imports': [
-        'warn',
-        {
-          groups: [
-            ['^astro$', '^astro/'],
-            ['^@?\\w'],
-            ['^@/'],
-            ['^\\.\\.(?!/?$)', '^\\./'],
-            ['\\.css$', '\\.scss$', '\\.less$'],
-          ],
-        },
-      ],
-      'simple-import-sort/exports': 'warn',
-      'prettier/prettier': 'error',
+      '@typescript-eslint/consistent-type-definitions': 'off',
+      '@typescript-eslint/triple-slash-reference': 'off',
     },
-  },
-
-  {
-    ignores: ['node_modules/**', 'dist/**', '.astro/**', '.vercel/**'],
-  },
-])
+  }
+)
