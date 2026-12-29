@@ -7,7 +7,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  globalIgnores(['.astro/', '.vercel/', 'dist/', 'public/']),
+  globalIgnores(['.github/', '.astro/', '.vercel/', 'dist/', 'public/']),
   eslint.configs.recommended,
   tseslint.configs.recommended,
   tseslint.configs.stylistic,
@@ -21,6 +21,7 @@ export default defineConfig(
       'no-unused-vars': 'off',
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-empty-function': 'off',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'no-console': ['error', { allow: ['warn', 'error'] }],
       'unused-imports/no-unused-imports': 'error',
@@ -47,6 +48,10 @@ export default defineConfig(
         },
       ],
     },
+  },
+  {
+    files: ['**/scripts/**'],
+    rules: { 'no-console': 'off' },
   },
   {
     // Ampliar tipos globales exige interface y referencias

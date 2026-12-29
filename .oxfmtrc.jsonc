@@ -9,5 +9,5 @@
     "functions": ["cn", "cva"]
   },
   "overrides": [{ "files": ["*.jsonc"], "options": { "trailingComma": "none" } }],
-  "ignorePatterns": ["public/", "*.md"]
+  "ignorePatterns": [".github/", "public/", "*.md"]
 }
